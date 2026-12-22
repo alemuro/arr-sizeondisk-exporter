@@ -85,7 +85,7 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 
 // getMovieStatistics returns the size on disk for each movie
 func (e *Exporter) getMovieStatistics() (mlist []RadarrMovie, err error) {
-	movies, err := e.radarrcli.GetMovie(0)
+	movies, err := e.radarrcli.GetMovie(nil)
 
 	if err != nil {
 		return nil, err
